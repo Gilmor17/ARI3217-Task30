@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ids"
-version = "0.1.0"
+version = "0.2.0"
 requires-python = ">=3.11"
 dependencies = [
     "pandas>=2.0",
@@ -23,8 +23,22 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.15",
+    "pandera>=0.30",
+    "hypothesis>=6.100",
+]
 
 [project.scripts]
 ids-train = "ids.train:main"
 ids-quirks = "ids.quirks:main"
+ids-validate = "ids.validate:main"
+ids-gate = "ids.evaluate:main"
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+# Pin the rule set, so a ruff upgrade cannot change what the pipeline checks.
+select = ["E4", "E7", "E9", "F"]

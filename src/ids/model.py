@@ -22,5 +22,5 @@ def at_budget(score, calib_mask, eval_mask, y, label, fpr):
 
 def auroc_by_label(score, eval_mask, y, label, unseen):
     ben_ = score[eval_mask & (y == 0)]
-    return pd.Series({l: roc_auc_score(np.r_[np.zeros(len(ben_)), np.ones((eval_mask & (label == l)).sum())],
-                                       np.r_[ben_, score[eval_mask & (label == l)]]) for l in unseen})
+    return pd.Series({lab: roc_auc_score(np.r_[np.zeros(len(ben_)), np.ones((eval_mask & (label == lab)).sum())],
+                                       np.r_[ben_, score[eval_mask & (label == lab)]]) for lab in unseen})

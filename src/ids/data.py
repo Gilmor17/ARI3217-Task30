@@ -63,7 +63,8 @@ def load_window(cfg):
         tbl = pc.read_csv(path, read_options=pc.ReadOptions(column_names=names, skip_rows=1),
                           convert_options=pc.ConvertOptions(include_columns=feats + ["Label"],
                                                             column_types={**{c: pa.float64() for c in feats}, "Label": pa.string()}))
-        df = tbl.to_pandas(); del tbl
+        df = tbl.to_pandas()
+        del tbl
         label = df.pop("Label").str.replace("�", "–", regex=False).str.strip()   # the en dash was lost upstream
         n = len(df)
         # ---- quality on the full file, before any sampling ----
@@ -90,17 +91,23 @@ def load_window(cfg):
                 pick = idx[rng.random(len(idx)) < benign_frac]
             else:
                 pick = rng.choice(idx, attack_cap, replace=False) if len(idx) > attack_cap else idx
-            keep[pick] = True; weight[pick] = len(idx) / len(pick)
+            keep[pick] = True
+            weight[pick] = len(idx) / len(pick)
         s = df.loc[keep].astype("float32")
-        s.insert(0, "label", label.to_numpy()[keep]); s.insert(0, "weight", weight[keep])
-        s.insert(0, "pos", (np.flatnonzero(keep) / n).astype("float32")); s.insert(0, "seg", np.int8(k))
-        s.insert(0, "fp", fp[keep]); s.insert(0, "zero_payload", zero_payload[keep])
+        s.insert(0, "label", label.to_numpy()[keep])
+        s.insert(0, "weight", weight[keep])
+        s.insert(0, "pos", (np.flatnonzero(keep) / n).astype("float32"))
+        s.insert(0, "seg", np.int8(k))
+        s.insert(0, "fp", fp[keep])
+        s.insert(0, "zero_payload", zero_payload[keep])
         samples.append(s)
         del df, finite
     flows, idx_ = pd.concat(samples, ignore_index=True), pd.concat(index, ignore_index=True)
     for d in (flows, idx_):
         d["label"] = d["label"].astype("category")
-    flows.to_parquet(c_flows); idx_.to_parquet(c_index); json.dump(q, open(c_quality, "w"))
+    flows.to_parquet(c_flows)
+    idx_.to_parquet(c_index)
+    json.dump(q, open(c_quality, "w"))
     logger.info("read %d files and built the caches in %.0fs", len(FILES), time.time() - t)
     return flows, idx_, q
 
