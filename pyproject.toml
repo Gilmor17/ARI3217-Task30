@@ -21,6 +21,7 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "prometheus-client>=0.20",
     "mlflow-skinny==3.17.2",
+    "skops>=0.13",
 ]
 
 [project.optional-dependencies]

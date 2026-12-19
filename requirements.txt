@@ -90,6 +90,7 @@ pexpect==4.9.0
 pillow==13.0.0
 platformdirs==4.14.5
 pluggy==1.7.0
+prettytable==3.19.0
 prometheus_client==0.26.0
 prompt_toolkit==3.0.53
 protobuf==7.36.2
@@ -123,6 +124,7 @@ scikit-learn==1.9.1
 scipy==1.18.1
 Send2Trash==2.2.0
 six==1.17.0
+skops==0.16.0
 smmap==5.0.3
 sortedcontainers==2.4.0
 soupsieve==4.1
