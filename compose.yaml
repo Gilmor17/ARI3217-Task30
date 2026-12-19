@@ -1,0 +1,33 @@
+include:
+  - monitoring/compose.yaml
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ids
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ids
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "ids", "-d", "ids"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    image: ids:0.2
+    ports:
+      - "8888:8888"
+    environment:
+      MODEL_VERSION: "0.2"
+      DATABASE_URL: postgresql://ids:${DB_PASSWORD}@db:5432/ids
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

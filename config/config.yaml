@@ -1,0 +1,12 @@
+seed: 3217
+kaggle_handle: "chethuhn/network-intrusion-dataset"
+train_days: ["Mon", "Tue", "Wed"]
+test_days: ["Thu", "Fri"]
+benign_frac: 0.20
+attack_cap: 20000
+calib_frac: 0.50
+analyst_capacity_per_hour: 30
+capture_hours_per_day: 8
+capture_features: ["Destination Port", "Init_Win_bytes_forward", "Init_Win_bytes_backward"]
+data_dir: "data"
+model_path: "models/ids.joblib"
