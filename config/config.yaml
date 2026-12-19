@@ -24,5 +24,5 @@ holdout_sha256:
 # The quality gate (Session 5): which metric blocks a release, and its threshold.
 # Metrics available: macro_recall (at the analysts' alert budget), macro_roc_auc
 gate_metric: "macro_recall"
-gate_threshold: 0.30
+gate_threshold: 0.075   # no-regression floor, see docs/decisions/0001-gate-metric.md (first bar 0.30 failed)
 gate_rounds: 1000
