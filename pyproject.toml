@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ids"
-version = "0.2.0"
+version = "0.3.0"
 requires-python = ">=3.11"
 dependencies = [
     "pandas>=2.0",
@@ -20,6 +20,7 @@ dependencies = [
     "uvicorn>=0.29",
     "psycopg[binary]>=3.2",
     "prometheus-client>=0.20",
+    "mlflow-skinny==3.17.2",
 ]
 
 [project.optional-dependencies]
@@ -35,6 +36,7 @@ ids-train = "ids.train:main"
 ids-quirks = "ids.quirks:main"
 ids-validate = "ids.validate:main"
 ids-gate = "ids.evaluate:main"
+ids-registry = "ids.registry:main"
 
 [tool.ruff]
 line-length = 130

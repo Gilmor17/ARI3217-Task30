@@ -10,7 +10,7 @@ SOURCE ?=
 LABELS := $(if $(SOURCE),--label org.opencontainers.image.source=$(SOURCE))
 GATE_SPLIT ?= holdout
 
-.PHONY: install lint test validate gate build up version publish ci
+.PHONY: install lint test validate gate build up version publish ci train register
 
 install:
 > python3 -m pip install -r requirements.txt
@@ -43,3 +43,10 @@ publish:
 
 # The whole pipeline, in order. make stops at the first command that exits non-zero.
 ci: lint test validate gate build
+
+# Session 6: train and record a run; register it only if it passed the gate and came from committed code.
+train:
+> ids-train
+
+register: train
+> ids-registry register
