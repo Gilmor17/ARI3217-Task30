@@ -26,3 +26,9 @@ holdout_sha256:
 gate_metric: "macro_recall"
 gate_threshold: 0.075   # no-regression floor, see docs/decisions/0001-gate-metric.md (first bar 0.30 failed)
 gate_rounds: 1000
+
+# MLflow (Session 6). MLFLOW_TRACKING_URI in .env overrides tracking_uri.
+mlflow:
+  tracking_uri: "http://localhost:5000"
+  experiment: "ids"
+  model_name: "ids"

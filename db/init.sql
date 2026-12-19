@@ -6,3 +6,5 @@ CREATE TABLE scores (
     alert BOOLEAN NOT NULL,
     model_version TEXT NOT NULL
 );
+
+CREATE DATABASE mlflow;
