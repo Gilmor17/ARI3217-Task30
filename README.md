@@ -46,3 +46,13 @@ curl -X POST localhost:8888/score -H "Content-Type: application/json" -d @sample
 | `make build` | Builds `ids:<version>` and `ids:<version>-<commit>`, the version read from pyproject.toml |
 | `make up` | Starts the services with that version |
 | `make ci` | lint, test, validate, gate, build, in that order, stopping at the first failure |
+
+## Continuous integration
+
+Every push and pull request runs `.github/workflows/ci.yml` on a fresh GitHub machine: it installs the
+project, downloads the CIC-IDS2017 files from Kaggle (token in the repository secret `KAGGLE_API_TOKEN`,
+never in a file), and runs `make ci`. On `main`, if every step passes, the image is published as
+`ghcr.io/gilmor17/ids:<version>` and `ghcr.io/gilmor17/ids:<version>-<commit>`.
+
+To release a new version, change `version` in `pyproject.toml` and push. The gate's metric and threshold
+are explained in `docs/decisions/0001-gate-metric.md`.
