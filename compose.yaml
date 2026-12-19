@@ -19,11 +19,11 @@ services:
 
   api:
     build: .
-    image: ids:0.2
+    image: ids:${MODEL_VERSION:-dev}
     ports:
       - "8888:8888"
     environment:
-      MODEL_VERSION: "0.2"
+      MODEL_VERSION: ${MODEL_VERSION:-dev}
       DATABASE_URL: postgresql://ids:${DB_PASSWORD}@db:5432/ids
     depends_on:
       db:

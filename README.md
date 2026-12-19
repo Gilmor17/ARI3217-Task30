@@ -33,3 +33,16 @@ The model is saved to models/ids.joblib. Expected: macro recall 0.083, macro ROC
 uvicorn ids.api:app --port 8888
 curl -X POST localhost:8888/score -H "Content-Type: application/json" -d @sample_flow.json
 ```
+
+## The pipeline
+
+| Command | What it does |
+| --- | --- |
+| `make install` | Installs the pinned requirements and the project with its dev tools |
+| `make lint` | ruff checks the code (rules pinned in pyproject.toml) |
+| `make test` | pytest runs every test, including the range tests and the tests of the checks |
+| `make validate` | `ids-validate` checks all 8 capture files against the schema, and that no attack type is on both sides of the split |
+| `make gate` | `ids-gate` trains on Mon-Wed and scores the frozen Thu-Fri holdout. Exit 1: below the threshold; 2: the holdout changed; 3: a file is missing. `make gate GATE_SPLIT=random` scores a random split instead |
+| `make build` | Builds `ids:<version>` and `ids:<version>-<commit>`, the version read from pyproject.toml |
+| `make up` | Starts the services with that version |
+| `make ci` | lint, test, validate, gate, build, in that order, stopping at the first failure |
