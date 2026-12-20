@@ -56,3 +56,18 @@ never in a file), and runs `make ci`. On `main`, if every step passes, the image
 
 To release a new version, change `version` in `pyproject.toml` and push. The gate's metric and threshold
 are explained in `docs/decisions/0001-gate-metric.md`.
+
+## Tracking and the registry (MLflow)
+
+`docker compose up -d` starts Postgres, MLflow (http://localhost:5000) and the API; Prometheus and Grafana start
+only with `docker compose --profile monitoring up -d`. `ids-train` records a run with its parameters, metrics,
+git commit and data fingerprints. `make register` trains and registers the run, only if it passed the gate,
+came from committed code and left the capture features out. `ids-registry alias champion <version>` names the
+version production serves; `ids-registry show` lists versions and aliases.
+
+## Serving, readiness and rollback
+
+The image holds code only. At start-up the API loads `models:/ids@champion` from the registry. `/health` says
+the process is alive; `/ready` answers 503 until a model is loaded, then names the version it serves. Every score
+is stored with that version. To roll back: `make champion V=<previous version>`, which moves the alias and
+restarts the API (no rebuild), then check `/ready`.
