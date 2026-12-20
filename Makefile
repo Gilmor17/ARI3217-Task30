@@ -10,7 +10,7 @@ SOURCE ?=
 LABELS := $(if $(SOURCE),--label org.opencontainers.image.source=$(SOURCE))
 GATE_SPLIT ?= holdout
 
-.PHONY: install lint test validate gate build up version publish ci train register
+.PHONY: install lint test validate gate build up version publish ci train register champion
 
 install:
 > python3 -m pip install -r requirements.txt
@@ -29,10 +29,10 @@ gate:
 > ids-gate --split $(GATE_SPLIT)
 
 build:
-> docker build --build-arg MODEL_VERSION=$(VERSION) -t $(IMAGE):$(VERSION) -t $(IMAGE):$(VERSION)-$(GIT_SHA) $(LABELS) .
+> docker build --build-arg APP_VERSION=$(VERSION) -t $(IMAGE):$(VERSION) -t $(IMAGE):$(VERSION)-$(GIT_SHA) $(LABELS) .
 
 up:
-> MODEL_VERSION=$(VERSION) docker compose up -d --build
+> APP_VERSION=$(VERSION) docker compose up -d --build
 
 version:
 > @echo $(VERSION)
@@ -50,3 +50,8 @@ train:
 
 register: train
 > ids-registry register
+
+# Session 6, Stage 15: a rollback is an alias move and an API restart. Usage: make champion V=1
+champion:
+> ids-registry alias champion $(V)
+> docker compose restart api
